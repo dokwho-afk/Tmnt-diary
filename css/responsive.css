@@ -1,0 +1,105 @@
+/* ========================================
+RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+    #app {
+        flex-direction: column;
+    }
+
+    #sidebar {
+        width: 100%;
+        min-width: 100%;
+        flex-direction: row;
+        padding: 8px;
+        border-right: none;
+        border-bottom: 3px solid var(--border-comic);
+        overflow-x: auto;
+    }
+
+    #sidebar .logo {
+        display: none;
+    }
+
+    #sidebar nav {
+        display: flex;
+        flex-direction: row;
+    }
+
+    #sidebar .footer-nav {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .nav-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+        margin: 2px 4px;
+    }
+
+    .nav-btn .icon {
+        font-size: 16px;
+        width: 20px;
+    }
+
+    #main {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bb-btn[data-tooltip]:hover::after,
+    .emoji-btn[data-tooltip]:hover::after {
+        display: none;
+    }
+
+    .entry-title {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .datetime-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .datetime-group {
+        min-width: auto;
+    }
+
+    .entry-actions {
+        flex-direction: column;
+    }
+
+    .entry-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #calendar-grid {
+        gap: 2px;
+    }
+
+    .calendar-day {
+        min-height: 40px;
+        padding: 4px 2px;
+    }
+
+    .calendar-day .day-number {
+        font-size: 13px;
+    }
+
+    .calendar-day .entry-preview {
+        display: none;
+    }
+}

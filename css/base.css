@@ -1,0 +1,103 @@
+/* ========================================
+BASE & RESET
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--green-tmnt);
+    border-radius: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+@keyframes fadePage {
+    from { opacity: 0.3; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* ========================================
+   ОТКЛЮЧЕНИЕ АНИМАЦИЙ УВЕЛИЧЕНИЯ / УМЕНЬШЕНИЯ
+   ======================================== */
+
+/* Убираем scale при hover у всех интерактивных элементов */
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-danger:hover,
+.btn-success:hover,
+.nav-btn:hover,
+.bb-btn:hover,
+.emoji-btn:hover,
+.emoji-item:hover,
+.media-item img:hover,
+.tag-item:hover,
+.calendar-day:hover,
+.calendar-day.has-entries:hover,
+.delete-media-btn:hover,
+.entry-title:hover,
+.entry-card:hover {
+    transform: none !important;
+}
+
+/* Убираем scale в keyframes (переопределяем) */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadePage {
+    from { opacity: 0.3; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.85; }
+}
+
+/* Убираем анимацию пульсации у случайной записи (если не нужна вовсе) */
+.random-highlight {
+    animation: none !important;
+}

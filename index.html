@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐢 TMNT Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="password-overlay">
+        <div class="lock-box">
+            <h2>🐢 TMNT Diary</h2>
+            <p id="pw-prompt">🔐 Введите пароль для доступа.</p>
+            <input type="password" id="pw-input" placeholder="Пароль..." autocomplete="off">
+            <button id="pw-submit" class="btn-primary">🔓 Открыть дневник</button>
+            <div id="pw-error" class="error-msg"></div>
+            <div id="pw-hint" class="hint">Защищено шифрованием AES-GCM.</div>
+        </div>
+    </div>
+
+    <div id="app" style="display:none;">
+        <aside id="sidebar">
+            <div class="logo"><h1>TMNT</h1><span>Diary</span></div>
+            <nav>
+                <button class="nav-btn active" data-page="home"><span class="icon">📝</span> Новая запись</button>
+                <button class="nav-btn" data-page="entries"><span class="icon">📚</span> Все записи <span class="badge-tmnt" id="entry-count-badge">0</span></button>
+                <button class="nav-btn" data-page="tags"><span class="icon">🏷️</span> Теги <span class="badge-tmnt" id="tag-count-badge">0</span></button>
+                <button class="nav-btn" data-page="calendar"><span class="icon">📅</span> Календарь</button>
+                <button class="nav-btn" data-page="random"><span class="icon">🎲</span> Случайная</button>
+            </nav>
+            <div class="footer-nav">
+                <button class="nav-btn" data-page="export"><span class="icon">📤</span> Экспорт/Импорт</button>
+                <button class="nav-btn" data-page="password"><span class="icon">🔑</span> Пароль</button>
+                <button class="nav-btn" data-page="about"><span class="icon">ℹ️</span> О дневнике</button>
+            </div>
+        </aside>
+
+        <main id="main">
+            <section id="page-home" class="page active">
+                <h2 class="page-title">📝 Новая запись</h2>
+                <div class="comic-border">
+                    <div class="form-group"><label>Заголовок</label><input type="text" id="entry-title" placeholder="Название..."></div>
+                    <div class="datetime-wrapper">
+                        <div class="datetime-group"><label>📅 Дата</label><input type="date" id="entry-date" class="datetime-input"></div>
+                        <div class="datetime-group"><label>⏰ Время</label><input type="time" id="entry-time" class="datetime-input" step="1"></div>
+                        <button id="btn-set-current-datetime" class="btn-secondary btn-sm">🔄 Сейчас</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Содержание</label>
+                        <div class="bb-toolbar" id="bb-toolbar">
+                            <button class="bb-btn" data-tag="b" data-tooltip="Жирный">B</button>
+                            <button class="bb-btn" data-tag="i" data-tooltip="Курсив">I</button>
+                            <button class="bb-btn" data-tag="u" data-tooltip="Подчёркнутый">U</button>
+                            <button class="bb-btn" data-tag="s" data-tooltip="Зачёркнутый">S</button>
+                            <button class="bb-btn" data-tag="url" data-tooltip="Ссылка">🔗</button>
+                            <button class="bb-btn" data-tag="date" data-tooltip="Дата">📅</button>
+                            <button class="bb-btn" data-tag="time" data-tooltip="Время">⏰</button>
+                            <button class="bb-btn" data-tag="size=large" data-tooltip="Крупный">A+</button>
+                            <button class="bb-btn" data-tag="size=x-large" data-tooltip="Огромный">A++</button>
+                            <button class="bb-btn" data-tag="color=red" data-tooltip="Цвет">🎨</button>
+                            <button class="emoji-btn" id="emoji-toggle-btn" data-tooltip="Эмодзи">😀</button>
+                        </div>
+                        <div class="emoji-panel" id="emoji-panel">
+                            <span class="emoji-item" data-emoji="😀">😀</span><span class="emoji-item" data-emoji="😂">😂</span>
+                            <span class="emoji-item" data-emoji="❤️">❤️</span><span class="emoji-item" data-emoji="🔥">🔥</span>
+                            <span class="emoji-item" data-emoji="🐢">🐢</span><span class="emoji-item" data-emoji="🍕">🍕</span>
+                            <span class="emoji-item" data-emoji="🎉">🎉</span><span class="emoji-item" data-emoji="😎">😎</span>
+                        </div>
+                        <textarea id="entry-content" placeholder="Текст записи..."></textarea>
+                        <div id="entry-char-count" style="font-size:12px;color:var(--text-muted);text-align:right;">0 символов</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-tags">Теги</label>
+                        <div id="selected-tags-display"></div>
+                        <input type="text" id="entry-tags" placeholder="Введите тег и нажмите Enter...">
+                        <div id="tag-autocomplete-list" class="tag-autocomplete-list"></div>
+                    </div>
+                    <div class="media-section-wrapper">
+                        <button class="media-toggle-btn" id="media-toggle-btn"><span>📎 Дополнительно</span><span class="media-arrow" id="media-arrow">▶</span></button>
+                        <div class="media-section" id="media-section" style="display:none;">
+                            <div class="media-group"><label>🖼️ Изображения</label><input type="file" id="media-image" accept="image/*" multiple></div>
+                            <div class="media-group"><label>🔗 URL изображений</label><input type="text" id="media-image-urls" placeholder="https://..."></div>
+                            <div class="media-group"><label>🎬 Видео URL</label><input type="text" id="media-video" placeholder="https://..."></div>
+                            <div class="media-group"><label>🎵 Аудио URL</label><input type="text" id="media-audio" placeholder="https://..."></div>
+                            <div class="media-group"><label>🎞️ GIF URL</label><input type="text" id="media-gif" placeholder="https://..."></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:16px;">
+                        <button id="btn-save" class="btn-primary">💾 Сохранить запись</button>
+                        <button id="btn-cancel-edit" class="btn-secondary" style="display:none;">❌ Отменить</button>
+                        <span id="edit-id-indicator" class="hidden">✏️ Редактирование</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-entries" class="page">
+                <h2 class="page-title">📚 Все записи</h2>
+                <div class="filter-controls">
+                    <input type="text" id="search-entries" placeholder="🔍 Поиск...">
+                    <select id="sort-select">
+                        <option value="date-desc">Сначала новые</option>
+                        <option value="date-asc">Сначала старые</option>
+                        <option value="title">По заголовку</option>
+                    </select>
+                    <button id="expand-all-btn" class="btn-secondary">📖 Развернуть все</button>
+                </div>
+                <div id="entries-list-container"><div id="all-entries-list" class="entries-list"></div></div>
+                <div id="pagination-container" class="pagination-container" style="display:none;">
+                    <div class="pagination">
+                        <button id="page-prev" class="btn-secondary pagination-btn">← Назад</button>
+                        <span id="page-info" class="pagination-info">Страница 1</span>
+                        <button id="page-next" class="btn-secondary pagination-btn">Вперёд →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-tags" class="page">
+                <h2 class="page-title">🏷️ Теги</h2>
+                <div class="comic-border">
+                    <div id="tags-container" class="tags-container"></div>
+                    <button id="clear-tags-btn" class="btn-secondary btn-sm" style="margin-top:12px;">✕ Очистить</button>
+                </div>
+                <div id="tags-entries-list" class="entries-list"></div>
+            </section>
+
+            <section id="page-calendar" class="page">
+                <h2 class="page-title">📅 Календарь</h2>
+                <div class="comic-border">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                        <button id="calendar-prev" class="btn-secondary btn-sm">←</button>
+                        <h3 id="calendar-month-year" style="font-family:'Bangers',cursive;color:var(--green-tmnt);"></h3>
+                        <button id="calendar-next" class="btn-secondary btn-sm">→</button>
+                    </div>
+                    <div id="calendar-grid"></div>
+                </div>
+                <div id="calendar-entries-list" class="entries-list" style="margin-top:16px;"></div>
+            </section>
+
+            <section id="page-about" class="page">
+                <h2 class="page-title">ℹ️ О дневнике <small>— информация о программе</small></h2>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>🐢 TMNT DIARY</h3>
+                        <p><strong>TMNT Diary</strong> — это безопасный, зашифрованный дневник для ведения личных записей. Вдохновлённый Черепашками-Ниндзя, он сочетает в себе удобство использования и надёжную защиту данных.</p>
+                        <p>Все твои записи хранятся локально в твоём браузере и шифруются с помощью современного алгоритма AES-GCM. Никто, кроме тебя, не сможет прочитать ваши записи без пароля.</p>
+                    </div>
+
+                    <div class="about-card about-stats">
+                        <h3>📊 Статистика</h3>
+                        <div class="stat-row">
+                            <span>📝 Всего записей</span>
+                            <strong id="about-entry-count">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>🏷️ Всего тегов</span>
+                            <strong id="about-tag-count">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>💾 Использовано памяти</span>
+                            <strong id="about-storage-used">0 Б</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>📦 Размер базы данных</span>
+                            <strong id="about-db-size">0 Б</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>🔐 Шифрование</span>
+                            <strong class="stat-green">AES-GCM 256-bit ✅</strong>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>✨ Возможности</h3>
+                        <ul class="about-list">
+                            <li>🔒 Полное шифрование всех записей</li>
+                            <li>📝 Создание и редактирование записей</li>
+                            <li>🏷️ Гибкая система тегов</li>
+                            <li>📅 Визуальный календарь записей</li>
+                            <li>🖼️ Поддержка изображений, видео и аудио</li>
+                            <li>🎨 BBCode-разметка для форматирования</li>
+                            <li>📦 Экспорт и импорт данных</li>
+                            <li>🔑 Смена пароля</li>
+                            <li>📱 Адаптивный дизайн для всех устройств</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>🛠️ Технологии</h3>
+                        <p>Приложение построено на современных веб-технологиях и работает полностью в браузере.</p>
+                        <div class="tech-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>IndexedDB</span>
+                            <span>AES-GCM</span>
+                            <span>PBKDF2</span>
+                            <span>Web Crypto API</span>
+                            <span>Canvas</span>
+                        </div>
+                        <div class="tech-info">
+                            <p><span>Версия:</span> <strong>1.0.0 (Безопасная)</strong></p>
+                            <p><span>Лицензия:</span> <strong>MIT</strong></p>
+                            <p><span>Разработчик:</span> <strong>🐢 Amadeo</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-export" class="page">
+                <h2 class="page-title">📤 Экспорт / Импорт</h2>
+                <div class="comic-border">
+                    <h3 style="font-family:'Bangers',cursive;color:var(--green-tmnt);margin-bottom:12px;">Экспорт</h3>
+                    <button id="btn-export" class="btn-primary">📥 Скачать резервную копию</button>
+                </div>
+                <div class="comic-border" style="margin-top:16px;">
+                    <h3 style="font-family:'Bangers',cursive;color:var(--green-tmnt);margin-bottom:12px;">Импорт</h3>
+                    <input type="file" id="import-file" accept=".json">
+                    <div id="import-file-name" class="file-name">Файл не выбран</div>
+                    <div id="import-status" class="import-status"></div>
+                    <div id="import-progress" class="import-progress" style="display:none;">
+                        <div class="import-progress-bar"><div id="import-progress-fill" class="import-progress-fill"></div></div>
+                        <div id="import-progress-text" class="import-progress-text">0%</div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:12px;">
+                        <button id="btn-import" class="btn-primary">📤 Восстановить</button>
+                        <button id="btn-import-clear" class="btn-secondary">✕ Очистить</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-password" class="page">
+                <h2 class="page-title">🔑 Смена пароля</h2>
+                <div class="comic-border">
+                    <div class="form-group"><label>Текущий пароль</label><input type="password" id="pw-old" autocomplete="off"></div>
+                    <div class="form-group"><label>Новый пароль</label><input type="password" id="pw-new" autocomplete="off"></div>
+                    <div class="form-group"><label>Подтвердите новый пароль</label><input type="password" id="pw-new-confirm" autocomplete="off"></div>
+                    <button id="btn-change-pw" class="btn-primary">🔒 Изменить пароль</button>
+                    <div id="pw-change-status" class="import-status" style="margin-top:12px;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        window.onerror = function(msg, src, line) {
+            var d = document.createElement('div');
+            d.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;padding:15px;z-index:99999;font-size:14px;';
+            d.innerHTML = 'ОШИБКА:<br>' + msg + '<br>' + src + ':' + line;
+            document.body.appendChild(d);
+        };
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

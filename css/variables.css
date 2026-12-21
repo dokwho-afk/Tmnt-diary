@@ -1,0 +1,17 @@
+/* ========================================
+ROOT VARIABLES
+======================================== */
+:root {
+    --bg-dark: #0b0b12;
+    --bg-panel: #13131f;
+    --bg-card: #1a1a2e;
+    --border-comic: #3a3a5a;
+    --green-tmnt: #4caf50;
+    --green-dark: #2e7d32;
+    --orange-bright: #ff9100;
+    --text-light: #f0f0e8;
+    --text-muted: #a0a0b8;
+    --shadow-glow: 0 0 20px rgba(76, 175, 80, 0.15);
+    --danger: #b71c1c;
+    --danger-hover: #d32f2f;
+}
