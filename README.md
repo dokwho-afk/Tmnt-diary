@@ -24,40 +24,13 @@
 
 ---
 
-## 🛠️ Технологии
-
-HTML5 · CSS3 · JavaScript (ES Modules) · IndexedDB · Web Crypto API · Canvas
-
----
-
-## 🚀 Запуск локально
-
-Из-за использования ES-модулей открывать `index.html` напрямую через `file://` **нельзя** — нужен локальный сервер.
-
-### Python
-```bash
-python -m http.server 8080
-```
-
-### Node.js
-```bash
-npx http-server -p 8080
-```
-
-### VS Code
-Установите расширение **Live Server** → правый клик по `index.html` → **Open with Live Server**.
-
-Затем откройте: [http://localhost:8080](http://localhost:8080)
-
----
-
 ## 🌐 Онлайн-версия
 
 Проект опубликован на GitHub Pages:
 
 👉 **https://dokwho-afk.github.io/Tmnt-diary/**
 
-> Сайт и код публичны, но **ваши записи остаются приватными** — они хранятся только в вашем браузере.
+> Сайт и код публичный, но **ваши записи остаются приватными** — они хранятся только в вашем браузере.
 
 ---
 
