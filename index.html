@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> TMNT Diary</title>
+    <title>TMNT Diary</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%90%A2%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
         <div class="lock-box">
             <h2>🐢 TMNT Diary</h2>
             <p id="pw-prompt">🔐 Введите пароль для доступа.</p>
+            <label for="pw-input" class="sr-only">Пароль</label>
             <input type="password" id="pw-input" placeholder="Пароль..." autocomplete="off">
             <button id="pw-submit" class="btn-primary">🔓 Открыть дневник</button>
             <div id="pw-error" class="error-msg"></div>
@@ -47,26 +48,35 @@
             <section id="page-home" class="page active">
                 <h2 class="page-title">📝 Новая запись</h2>
                 <div class="comic-border">
-                    <div class="form-group"><label>Заголовок</label><input type="text" id="entry-title" placeholder="Название..."></div>
+                    <div class="form-group">
+                        <label for="entry-title">Заголовок</label>
+                        <input type="text" id="entry-title" placeholder="Название...">
+                    </div>
                     <div class="datetime-wrapper">
-                        <div class="datetime-group"><label>📅 Дата</label><input type="date" id="entry-date" class="datetime-input"></div>
-                        <div class="datetime-group"><label>⏰ Время</label><input type="time" id="entry-time" class="datetime-input" step="1"></div>
+                        <div class="datetime-group">
+                            <label for="entry-date">📅 Дата</label>
+                            <input type="date" id="entry-date" class="datetime-input">
+                        </div>
+                        <div class="datetime-group">
+                            <label for="entry-time">⏰ Время</label>
+                            <input type="time" id="entry-time" class="datetime-input" step="1">
+                        </div>
                         <button id="btn-set-current-datetime" class="btn-secondary btn-sm">🔄 Сейчас</button>
                     </div>
                     <div class="form-group">
-                        <label>Содержание</label>
+                        <label for="entry-content">Содержание</label>
                         <div class="bb-toolbar" id="bb-toolbar">
-                            <button class="bb-btn" data-tag="b" data-tooltip="Жирный">B</button>
-                            <button class="bb-btn" data-tag="i" data-tooltip="Курсив">I</button>
-                            <button class="bb-btn" data-tag="u" data-tooltip="Подчёркнутый">U</button>
-                            <button class="bb-btn" data-tag="s" data-tooltip="Зачёркнутый">S</button>
-                            <button class="bb-btn" data-tag="url" data-tooltip="Ссылка">🔗</button>
-                            <button class="bb-btn" data-tag="date" data-tooltip="Дата">📅</button>
-                            <button class="bb-btn" data-tag="time" data-tooltip="Время">⏰</button>
-                            <button class="bb-btn" data-tag="size=large" data-tooltip="Крупный">A+</button>
-                            <button class="bb-btn" data-tag="size=x-large" data-tooltip="Огромный">A++</button>
-                            <button class="bb-btn" data-tag="color=red" data-tooltip="Цвет">🎨</button>
-                            <button class="emoji-btn" id="emoji-toggle-btn" data-tooltip="Эмодзи">😀</button>
+                            <button class="bb-btn" data-tag="b" data-tooltip="Жирный" aria-label="Жирный">B</button>
+                            <button class="bb-btn" data-tag="i" data-tooltip="Курсив" aria-label="Курсив">I</button>
+                            <button class="bb-btn" data-tag="u" data-tooltip="Подчёркнутый" aria-label="Подчёркнутый">U</button>
+                            <button class="bb-btn" data-tag="s" data-tooltip="Зачёркнутый" aria-label="Зачёркнутый">S</button>
+                            <button class="bb-btn" data-tag="url" data-tooltip="Ссылка" aria-label="Ссылка">🔗</button>
+                            <button class="bb-btn" data-tag="date" data-tooltip="Дата" aria-label="Дата">📅</button>
+                            <button class="bb-btn" data-tag="time" data-tooltip="Время" aria-label="Время">⏰</button>
+                            <button class="bb-btn" data-tag="size=large" data-tooltip="Крупный" aria-label="Крупный">A+</button>
+                            <button class="bb-btn" data-tag="size=x-large" data-tooltip="Огромный" aria-label="Огромный">A++</button>
+                            <button class="bb-btn" data-tag="color=red" data-tooltip="Цвет" aria-label="Цвет">🎨</button>
+                            <button class="emoji-btn" id="emoji-toggle-btn" data-tooltip="Эмодзи" aria-label="Эмодзи">😀</button>
                         </div>
                         <div class="emoji-panel" id="emoji-panel">
                             <span class="emoji-item" data-emoji="😀">😀</span><span class="emoji-item" data-emoji="😂">😂</span>
@@ -86,11 +96,26 @@
                     <div class="media-section-wrapper">
                         <button class="media-toggle-btn" id="media-toggle-btn"><span>📎 Дополнительно</span><span class="media-arrow" id="media-arrow">▶</span></button>
                         <div class="media-section" id="media-section" style="display:none;">
-                            <div class="media-group"><label>🖼️ Изображения</label><input type="file" id="media-image" accept="image/*" multiple></div>
-                            <div class="media-group"><label>🔗 URL изображений</label><input type="text" id="media-image-urls" placeholder="https://..."></div>
-                            <div class="media-group"><label>🎬 Видео URL</label><input type="text" id="media-video" placeholder="https://..."></div>
-                            <div class="media-group"><label>🎵 Аудио URL</label><input type="text" id="media-audio" placeholder="https://..."></div>
-                            <div class="media-group"><label>🎞️ GIF URL</label><input type="text" id="media-gif" placeholder="https://..."></div>
+                            <div class="media-group">
+                                <label for="media-image">🖼️ Изображения</label>
+                                <input type="file" id="media-image" accept="image/*" multiple>
+                            </div>
+                            <div class="media-group">
+                                <label for="media-image-urls">🔗 URL изображений</label>
+                                <input type="text" id="media-image-urls" placeholder="https://...">
+                            </div>
+                            <div class="media-group">
+                                <label for="media-video">🎬 Видео URL</label>
+                                <input type="text" id="media-video" placeholder="https://...">
+                            </div>
+                            <div class="media-group">
+                                <label for="media-audio">🎵 Аудио URL</label>
+                                <input type="text" id="media-audio" placeholder="https://...">
+                            </div>
+                            <div class="media-group">
+                                <label for="media-gif">🎞️ GIF URL</label>
+                                <input type="text" id="media-gif" placeholder="https://...">
+                            </div>
                         </div>
                     </div>
                     <div style="display:flex;gap:10px;margin-top:16px;">
@@ -104,7 +129,9 @@
             <section id="page-entries" class="page">
                 <h2 class="page-title">📚 Все записи</h2>
                 <div class="filter-controls">
+                    <label for="search-entries" class="sr-only">Поиск</label>
                     <input type="text" id="search-entries" placeholder="🔍 Поиск...">
+                    <label for="sort-select" class="sr-only">Сортировка</label>
                     <select id="sort-select">
                         <option value="date-desc">Сначала новые</option>
                         <option value="date-asc">Сначала старые</option>
@@ -223,6 +250,7 @@
                 </div>
                 <div class="comic-border" style="margin-top:16px;">
                     <h3 style="font-family:'Bangers',cursive;color:var(--green-tmnt);margin-bottom:12px;">Импорт</h3>
+                    <label for="import-file" class="sr-only">Файл для импорта</label>
                     <input type="file" id="import-file" accept=".json">
                     <div id="import-file-name" class="file-name">Файл не выбран</div>
                     <div id="import-status" class="import-status"></div>
@@ -240,9 +268,18 @@
             <section id="page-password" class="page">
                 <h2 class="page-title">🔑 Смена пароля</h2>
                 <div class="comic-border">
-                    <div class="form-group"><label>Текущий пароль</label><input type="password" id="pw-old" autocomplete="off"></div>
-                    <div class="form-group"><label>Новый пароль</label><input type="password" id="pw-new" autocomplete="off"></div>
-                    <div class="form-group"><label>Подтвердите новый пароль</label><input type="password" id="pw-new-confirm" autocomplete="off"></div>
+                    <div class="form-group">
+                        <label for="pw-old">Текущий пароль</label>
+                        <input type="password" id="pw-old" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="pw-new">Новый пароль</label>
+                        <input type="password" id="pw-new" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="pw-new-confirm">Подтвердите новый пароль</label>
+                        <input type="password" id="pw-new-confirm" autocomplete="off">
+                    </div>
                     <button id="btn-change-pw" class="btn-primary">🔒 Изменить пароль</button>
                     <div id="pw-change-status" class="import-status" style="margin-top:12px;"></div>
                 </div>
@@ -262,4 +299,3 @@
     </script>
     <script type="module" src="js/main.js"></script>
 </body>
-</html>
